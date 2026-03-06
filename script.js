@@ -3,7 +3,8 @@ const state = {
     userData: {
         name: '',
         group: '',
-        email: ''
+        email: '',
+        guardianEmail: ''
     },
     questions: {}, // { R: [...], I: [...] }
     capabilities: {},
@@ -25,7 +26,7 @@ const state = {
 //const GAS_URL = 'https://script.google.com/macros/s/AKfycbwS6p9kVewmeClis3xLIz7AnzLhGJuqgyWPjvyRdUuFZiJ34UyC1H1UtDtn4ZtqSzvYIg/exec';
 
 // PM
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbxQSgbpMkZINZGHrFSfu11o1rcYEHL4gv2TPQkHQcIUNDu-kuTGiEFLHVt7dltNrMiRWA/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxHvlsMrB77KKTmAMt-nsYBGTprRZFC3swwOaT-XsxGmh6urBYgf6Xi7IYs6G0ds60nzA/exec';
 
 
 // DOM Elements
@@ -73,8 +74,9 @@ function setupEventListeners() {
         state.userData.name = document.getElementById('student-name').value;
         state.userData.group = document.getElementById('student-group').value;
         state.userData.email = document.getElementById('student-email').value;
+        state.userData.guardianEmail = document.getElementById('guardian-email').value;
 
-        if (state.userData.name && state.userData.group && state.userData.email) {
+        if (state.userData.name && state.userData.group && state.userData.email && state.userData.guardianEmail) {
             startTest();
         }
     });
